@@ -1,10 +1,21 @@
 import video15 from "../assets/videos/video15.mp4";
 import video16 from "../assets/videos/video16.mp4";
 import video17 from "../assets/videos/video17.mp4";
+import video19 from "../assets/videos/video19.mp4";
 
 const video18 = "https://media.githubusercontent.com/media/nick1stef2/bridge-life/main/src/assets/videos/video18.mp4";
 
 export const videosData = [
+  {
+    id: "video19",
+    src: video19,
+    title: "FOUR TOGETHER — Κύπελλο Ελλάδος 2026",
+    description: "Το τριήμερο 27–29 Νοεμβρίου της FOUR TOGETHER στο Κύπελλο Ελλάδος Ομάδων 1–6.",
+    category: "Ομαδικά",
+    poster: null,
+    featured: true,
+    tournamentId: "aot-26577-2026-11-27-29",
+  },
   {
     id: "video18",
     src: video18,

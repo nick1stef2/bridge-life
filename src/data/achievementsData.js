@@ -1,5 +1,16 @@
 export const achievementsData = [
   {
+    id: "achievement-209615",
+    date: "2026-11-29",
+    title: "1η θέση — Ζεύγη 1–6 Κυριακής, 5η Ημερίδα",
+    organization: "ΑΟΤ 26580",
+    partner: "Μιχαήλ Μαστέλλος",
+    result: "1/7 · 66,67%",
+    note: "Επίσημη απονομή 10 μαύρων βαθμών.",
+    officialUrl: "https://hellasbridge.org/results/209615",
+    tournamentId: "aot-26580-2026-11-29",
+  },
+  {
     id: "achievement-209491",
     date: "2026-11-25",
     title: "1η θέση — Τετάρτη Μαθητές",
