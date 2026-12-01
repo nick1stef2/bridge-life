@@ -1,0 +1,34 @@
+.high-level-lesson { color: #edf3f7; line-height: 1.6; }
+.high-level-lesson a { color: #a9d8ef; }
+.high-level-lesson nav ol { columns: 2; }
+.high-level-panel { margin: 18px 0; padding: clamp(12px, 3vw, 22px); border: 1px solid #334b5d; border-radius: 16px; background: #18232c; min-width: 0; }
+.high-level-panel h2 { color: #a9d8ef; margin-top: 0; }
+.high-level-panel details { padding: .6rem; margin-top: .5rem; border: 1px solid #405769; border-radius: 8px; }
+.high-level-panel summary { cursor: pointer; font-weight: 700; }
+.high-level-table { max-width: 100%; overflow-x: auto; margin: .8rem 0; }
+.high-level-table table { width: 100%; border-collapse: collapse; }
+.high-level-table th, .high-level-table td { border: 1px solid #405769; padding: .45rem; text-align: left; }
+.high-level-table th { background: #244258; }
+.confidence-0, .high-level-solution strong { color: #a1e2aa; }
+.confidence-1, .high-level-flow { color: #ffd483; }
+.confidence-2, .high-level-risk, .high-level-hand .red-suit { color: #ffa9aa; }
+.high-level-hand, .high-level-seats, .high-level-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: .55rem; margin: 1rem 0; }
+.high-level-hand span, .high-level-seats div { padding: .55rem; background: #24333e; border-radius: 6px; }
+.high-level-hand { font-size: 1.1rem; font-weight: 700; }
+.high-level-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: .8rem 0; align-items: center; }
+.high-level-lesson button, .high-level-lesson select, .high-level-lesson input { font: inherit; color: #fff; background: #223b4b; border: 1px solid #6c91a6; border-radius: 6px; padding: .45rem .65rem; }
+.high-level-lesson button { cursor: pointer; }
+.high-level-lesson button[aria-pressed="true"] { background: #d6a84b; color: #152431; }
+.high-level-lesson button:disabled { opacity: .5; cursor: default; }
+.high-level-form label { display: grid; gap: .25rem; min-width: 0; }
+.high-level-form select, .high-level-form input { width: 100%; box-sizing: border-box; }
+@media (max-width: 570px) { .high-level-lesson nav ol { columns: 1; } }
+@media print {
+  body:has(.high-level-print) * { visibility: hidden; }
+  body:has(.high-level-print) .high-level-print, body:has(.high-level-print) .high-level-print * { visibility: visible; color: #000; background: #fff; }
+  body:has(.high-level-print) .high-level-print { position: absolute; inset: 0 auto auto 0; width: 100%; font: 11pt/1.35 Arial, sans-serif; }
+  body:has(.high-level-print) .high-level-print ol { columns: 2; }
+  body:has(.high-level-print) .high-level-print[data-size="A5"] ol { columns: 1; }
+  body:has(.high-level-print) .high-level-lesson nav,
+  body:has(.high-level-print) .high-level-lesson > section:not(#high-level-9) { display: none; }
+}

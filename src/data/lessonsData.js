@@ -366,6 +366,14 @@ export const lessonsData = [
   },
 
   {
+    id: "penalty-double-ltt-sacrifice",
+    title: "ΚΟΝΤΡ ΤΙΜΩΡΙΑΣ – LTT – ΘΥΣΙΑ",
+    category: "Ανταγωνιστική Αγορά",
+    text: "PASS, DOUBLE OR SACRIFICE?",
+    images: [doubleOvercallImg],
+    structuredType: "highLevelBridge",
+  },
+  {
     id: "penalty-double",
     title: "Κόντρ Τιμωρίας",
     category: "Ανταγωνιστική Αγορά",
