@@ -7,12 +7,12 @@ export const playerData = {
     platinum: 2,
   },
   unofficialPoints: {
-    black: 1597,
+    black: 1605,
     gold: 79,
     platinum: 4.2,
   },
   pendingPoints: {
-    black: 2533,
+    black: 2541,
     gold: 116,
     platinum: 6.2,
   },
@@ -22,7 +22,7 @@ export const playerData = {
     updateCycle: "κάθε 4 μήνες",
     source: "ΕΟΜ – καρτέλα αθλητή 19350",
     sourceUrl: "https://hellasbridge.org/bridge/players/code/19350",
-    checkedAt: "2026-11-30",
-    pendingNotice: "Η καρτέλα ΕΟΜ εμφανίζει 1.445 Μ, 72 Χ και 3,7 Π ως προσωρινούς. Η εκτίμηση διατηρεί τους 4 Μ του 209491 και περιλαμβάνει τις απονομές 209602 (138 Μ, 7 Χ, 0,5 Π) και 209615 (10 Μ).",
+    checkedAt: "2026-12-04",
+    pendingNotice: "Η καρτέλα ΕΟΜ εμφανίζει 1.593 Μ, 79 Χ και 4,2 Π ως προσωρινούς. Η εκτίμηση του app διατηρεί την προηγούμενη διαφορά 4 Μ και προσθέτει τους 8 Μ της ημερίδας 209818 μία φορά.",
   },
 };
