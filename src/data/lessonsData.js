@@ -1,7 +1,4 @@
 import staymanImg from "../assets/images/lessons/stayman.jpg";
-import smolenTheory from "../assets/images/lessons/Smolen_Theory_GR.pdf?url";
-import smolenA4 from "../assets/images/lessons/Smolen_Quick_Reference_A4.pdf?url";
-import smolenA5 from "../assets/images/lessons/Smolen_Quick_Reference_A5.pdf?url";
 import transferImg from "../assets/images/lessons/transfer.jpg";
 import defenseImg from "../assets/images/lessons/defense-rules.jpg";
 import biddingImg from "../assets/images/lessons/bidding-rules.jpg";
@@ -27,11 +24,6 @@ export const lessonsData = [
     text: "Βρίσκουμε φιτ 5–3 στα μαζέρ μετά από αρνητική απάντηση Stayman.",
     images: [staymanImg],
     introduction: "Με 5–4 στα μαζέρ και δύναμη για μανς μετά από άνοιγμα 1ΧΑ 15–17, ξεκινάμε με 2♣ Stayman. Αν ο ανοίξας απαντήσει 2♦, δηλώνουμε στο επίπεδο 3 το τετράφυλλο μαζέρ για να δείξουμε το άλλο, πεντάφυλλο μαζέρ.",
-    resources: [
-      { label: "Πλήρης θεωρία (PDF)", href: smolenTheory },
-      { label: "Σκονάκι Α4 (PDF)", href: smolenA4 },
-      { label: "Σκονάκι Α5 (PDF)", href: smolenA5 },
-    ],
     rules: [
       { number: "1", title: "3♥ δείχνει πέντε πίκες", text: "Μετά από 1ΧΑ – 2♣ – 2♦, το 3♥ δείχνει 4♥ και 5♠.", takeaway: "Δηλώνω το κοντό μαζέρ. Η αγορά δεσμεύει για μανς." },
       { number: "2", title: "3♠ δείχνει πέντε κούπες", text: "Μετά από 1ΧΑ – 2♣ – 2♦, το 3♠ δείχνει 4♠ και 5♥.", takeaway: "Ο ανοίξας μπορεί να δηλώσει πρώτος το μακρύ μας μαζέρ." },
