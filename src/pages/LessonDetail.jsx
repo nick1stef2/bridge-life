@@ -229,6 +229,14 @@ function LessonDetail() {
         <>
           <p className="lesson-introduction">{lesson.introduction}</p>
 
+          {lesson.resources?.length > 0 && (
+            <div className="rebid-resources" aria-label="Υλικό μαθήματος">
+              {lesson.resources.map(({ label, href }) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+              ))}
+            </div>
+          )}
+
           <div className="lesson-rules-grid">
             {lesson.rules.map((rule) => (
               <section className="lesson-rule-card" key={rule.title}>
