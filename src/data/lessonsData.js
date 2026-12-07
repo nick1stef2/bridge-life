@@ -18,6 +18,14 @@ import preferenceDocx from "../assets/images/lessons/ΠΡΟΤΙΜΗΣΗ.docx?url
 
 export const lessonsData = [
   {
+    id: "notrump-responses",
+    title: "Απαντήσεις σε 1ΧΑ & 2ΧΑ",
+    category: "Συμβάσεις",
+    text: "Stayman, Transfer, Smolen και Texas με και χωρίς αντίπαλη παρεμβολή.",
+    images: [staymanImg],
+    structuredType: "notrumpResponses",
+  },
+  {
     id: "smolen",
     title: "Smolen μετά από 1ΧΑ",
     category: "Συμβάσεις",

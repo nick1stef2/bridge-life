@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { lessonsData } from "../data/lessonsData";
 import "./LessonDetail.css";
 import HighLevelBridge from "./HighLevelBridge";
+import NotrumpResponses from "./NotrumpResponses";
 
 function LessonDetail() {
   const { lessonId } = useParams();
@@ -223,6 +224,7 @@ function LessonDetail() {
       {lesson.structuredType === "openerRebid" ? renderOpenerRebidLesson()
         : lesson.structuredType === "responderSecondBid" ? renderResponderSecondBidLesson()
         : lesson.structuredType === "preference" ? renderPreferenceLesson()
+        : lesson.structuredType === "notrumpResponses" ? <NotrumpResponses />
         : lesson.structuredType === "highLevelBridge" ? <HighLevelBridge />
         : lesson.structuredType === "penaltyDouble" ? renderPenaltyDoubleLesson()
         : lesson.rules ? (

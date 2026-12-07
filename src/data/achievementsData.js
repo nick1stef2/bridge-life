@@ -1,4 +1,6 @@
 export const achievementsData = [
+  { id: "achievement-209940", date: "2026-12-06", title: "1η θέση — Ζεύγη 1–6 Κυριακής, 6η ημερίδα", organization: "ΑΟΤ 26595", partner: "Μιχαήλ Μαστέλλος", result: "1/12 ζεύγη · 62,97%", officialUrl: "https://hellasbridge.org/results/209940", tournamentId: "aot-26595-2026-12-06" },
+  { id: "achievement-209941", date: "2026-12-06", title: "1η θέση — Ζεύγη 1–6 Κυριακής, Γενική Πολυημέρου", organization: "ΑΟΤ 26596", partner: "Μιχαήλ Μαστέλλος", result: "1η θέση (ισοβαθμία) · 65,84%", officialUrl: "https://hellasbridge.org/results/209941", tournamentId: "aot-sunday-1-6-series-2026-11" },
   {
     id: "achievement-209615",
     date: "2026-11-29",
