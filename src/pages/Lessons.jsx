@@ -10,7 +10,7 @@ function Lessons() {
       </h1>
 
       <div className="lessons-grid">
-        {lessonsData.map((lesson) => (
+        {lessonsData.filter(({ id }) => !["stayman", "transfer", "smolen"].includes(id)).map((lesson) => (
           <Link
             key={lesson.id}
             to={`/lesson/${lesson.id}`}

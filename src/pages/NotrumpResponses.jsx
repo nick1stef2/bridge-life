@@ -1,9 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { competition, responseAfterNotrump } from "../data/notrumpResponses";
-import theory from "../assets/images/lessons/01_Theoria_1NT_2NT_GR.pdf?url";
-import tables from "../assets/images/lessons/04_Pinakes_Stayman_Format.pdf?url";
-import corrected from "../assets/images/lessons/Notrump_Responses_Corrected_GR.pdf?url";
+import { competition, fiveFive, responseAfterNotrump, teacherSections } from "../data/notrumpResponses";
+import revised from "../assets/images/lessons/Notrump_Responses_Teacher_GR.pdf?url";
 import "./HighLevelBridge.css";
 
 const shapes = ["4–4", "5–4", "4–5", "6–4", "4–6", "5–5", "6–5", "5–6"];
@@ -31,7 +28,21 @@ export default function NotrumpResponses() {
   const [situation, setSituation] = useState("clean");
   return <div className="high-level-lesson">
     <p className="rebid-subtitle">Stayman – Transfer – Smolen – Texas · Με και χωρίς αντίπαλη παρεμβολή</p>
-    <p className="high-level-risk"><strong>ΠΡΟΣ ΕΓΚΡΙΣΗ.</strong> Το απλό Stayman στο 2ΧΑ, οι νέες συνέχειες, το Texas και το πρωτόκολλο παρεμβολών χρειάζονται επιβεβαίωση του ζευγαριού.</p>
+    <p>Βάση μελέτης είναι το μάθημα του δασκάλου για 1ΧΑ χωρίς παρεμβολή. Οι επεκτάσεις στο 2ΧΑ, οι ειδικές συνέχειες και το ανταγωνιστικό πρωτόκολλο είναι προς επιβεβαίωση.</p>
+    <section className="high-level-panel" id="five-five">
+      <h2>5–5 ΣΤΑ ΜΑΖΕΡ</h2>
+      <p>Μετά από 1ΧΑ, χωρίς αντίπαλη παρεμβολή.</p>
+      <div className="high-level-hand"><span aria-label="Πέντε πίκες">♠ ♠ ♠ ♠ ♠</span><span className="red-suit" aria-label="Πέντε κούπες">♥ ♥ ♥ ♥ ♥</span></div>
+      <div className="high-level-form">
+        {fiveFive.map(({ points, label, action, auctions, next }, i) => <article key={points} className="high-level-panel">
+          <h3 className={i === 0 ? "confidence-0" : i === 1 ? "confidence-1" : "confidence-2"}>{points} HCP · {label}</h3>
+          <p><strong>{action}</strong></p>
+          {auctions.map((auction) => <table className="second-bid-table" key={auction.join()}><thead><tr><th>Ανοίγων</th><th>Απαντών</th></tr></thead><tbody>{[0, 2].map(start => <tr key={start}><td data-label="Ανοίγων">{auction[start]}</td><td data-label="Απαντών">{start === 2 ? <strong>{auction[start + 1]}</strong> : auction[start + 1]}</td></tr>)}</tbody></table>)}
+          <p>{next}</p>
+        </article>)}
+      </div>
+      <p className="high-level-flow"><strong>Μνημονικό τρικ</strong><br />Πρόσκληση: πρώτα κούπες.<br />Μανς: πρώτα πίκες.</p>
+    </section>
     <section className="high-level-panel">
       <h2>Γρήγορη αναζήτηση</h2>
       <div className="high-level-form">
@@ -42,7 +53,7 @@ export default function NotrumpResponses() {
       </div>
       <div aria-live="polite">
         {competition[situation] && <p className="high-level-risk">{competition[situation]}</p>}
-        {["clean", "double"].includes(situation) && <p>{responseAfterNotrump(level, shape, strength)}</p>}
+        {situation === "clean" && <p>{responseAfterNotrump(level, shape, strength)}</p>}
       </div>
     </section>
     <section className="high-level-panel">
@@ -58,10 +69,8 @@ export default function NotrumpResponses() {
     </section>
     <section className="high-level-panel">
       <h2>Κάρτα συμφωνιών</h2>
-      <details><summary style={{color:"#a9d8ef"}}>Stayman · έρευνα τετράφυλλου</summary><p>Μετά από 1ΧΑ: 2♣. Μετά από 2ΧΑ: προτεινόμενο απλό 3♣. Άρνηση 2♦/3♦, θετική 2Μ/3Μ. Με δύο τετράφυλλα πρώτα κούπες. Μετά από 3♥, φυσικό 3♠ με τέσσερις πίκες χωρίς στήριξη. Το Puppet έχει διαφορετικές απαντήσεις.</p><Link to="/lesson/stayman">Μάθημα Stayman</Link></details>
-      <details><summary style={{color:"#a1e2aa"}}>Jacoby · μεταφορά στο μακρύ</summary><p>1ΧΑ → 2♦ → 2♥ ή 2♥ → 2♠. Στο 2ΧΑ οι ίδιες μεταφορές γίνονται στο 3. Αδύναμο χέρι πασάρει στην αποδοχή, πρόσκληση ή μανς ακολουθούν ανάλογα με μήκος και πόντους. Δεν χρησιμοποιούμε super-accept στην πρόταση.</p><Link to="/lesson/transfer">Μάθημα Transfer</Link></details>
-      <details><summary style={{color:"#d5b6ff"}}>Smolen · δηλώνω το κοντό</summary><p>1ΧΑ → 2♣ → 2♦ → 3♥ δείχνει 5♠–4♥. Το 3♠ δείχνει 4♠–5♥. Στο 2ΧΑ η προτεινόμενη έναρξη είναι 3♣ → 3♦. Και οι δύο συνέχειες είναι forcing μανς.</p><Link to="/lesson/smolen">Μάθημα Smolen</Link></details>
-      <details><summary style={{color:"#ffd483"}}>Texas / Delayed Texas · 6+ και στάση στη μανς</summary><p>Με συμφωνία, 4♦ → 4♥ ή 4♥ → 4♠ μετά από 1ΧΑ ή 2ΧΑ. Στο Delayed Texas προηγείται Stayman και κανονική άρνηση. Η καθυστερημένη μεταφορά περιγράφει 6–4 στο προτεινόμενο σύστημα.</p></details>
+      <details><summary>Stayman και Smolen</summary><p>Μετά από 1ΧΑ: 2♣. Άρνηση 2♦, θετική 2♥/2♠ με τετράφυλλο μαζέρ. Με 5–4 και αξίες μανς μετά την άρνηση, 3♥ δείχνει πέντε πίκες και 3♠ πέντε κούπες. Με τρία στο μακρύ μαζέρ ο ανοίγων επιλέγει 4Μ, με δίφυλλο 3ΧΑ.</p></details>
+      {teacherSections.map(([title, paragraphs]) => <details key={title}><summary>{title}</summary>{paragraphs.map(text => <p key={text}>{text}</p>)}</details>)}
       <details><summary>Έρευνα σλεμ</summary><p>Συμφωνούμε ατού, ελέγχουμε άμεσες χανόμενες και πηγή λεβέ. Το κλασικό Blackwood, όταν έχει ξεκαθαριστεί το πλαίσιο, έχει απαντήσεις 5♣ 0/4, 5♦ 1, 5♥ 2, 5♠ 3. Χωρίς γνωστό φιτ, τα 4ΧΑ μπορούν να είναι ποσοτικά μόνο με συμφωνία.</p></details>
     </section>
     <section className="high-level-panel">
@@ -73,8 +82,7 @@ export default function NotrumpResponses() {
     </section>
     <section className="high-level-panel">
       <h2>PDF για μελέτη</h2>
-      <p>Η ενότητα διορθώνει τις επαναλαμβανόμενες γενικές γραμμές: με 4–4 δεν ξεκινάμε Jacoby, και μετά το 2ΧΑ δεν υπάρχει πρόσκληση 2ΧΑ. Οι πίνακες της ενότητας είναι η έκδοση αναφοράς για αυτές τις περιπτώσεις.</p>
-      {[[corrected, "Διορθωμένοι πίνακες"], [theory, "Θεωρία 1ΧΑ / 2ΧΑ (αρχικό)"], [tables, "Πίνακες Stayman (αρχικό)"]].map(([href, label]) => <p key={href}><a href={href} target="_blank" rel="noreferrer">{label} · Προβολή</a> · <a href={href} download>Λήψη PDF</a></p>)}
+      <p><a href={revised} target="_blank" rel="noreferrer">Προβολή αναθεωρημένου μαθήματος</a> · <a href={revised} download>Λήψη PDF</a></p>
     </section>
   </div>;
 }

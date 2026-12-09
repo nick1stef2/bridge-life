@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { lessonsData } from "../data/lessonsData";
 import "./LessonDetail.css";
 import HighLevelBridge from "./HighLevelBridge";
@@ -6,6 +6,9 @@ import NotrumpResponses from "./NotrumpResponses";
 
 function LessonDetail() {
   const { lessonId } = useParams();
+  if (["stayman", "transfer", "smolen"].includes(lessonId)) {
+    return <Navigate to="/lesson/notrump-responses" replace />;
+  }
 
   const lesson = lessonsData.find(
     (item) => item.id === lessonId
