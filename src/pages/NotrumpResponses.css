@@ -1,0 +1,18 @@
+.nt-lesson .high-level-panel { background: #f7fafc; color: #202c36; }
+.nt-lesson .high-level-panel h2, .nt-lesson .high-level-panel a { color: #194a79; }
+.nt-lesson .high-level-flow { color: #563191; background: #f0e8fa; padding: 1rem; border-radius: .6rem; }
+.nt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-block: 1rem; }
+.nt-card { background: white; border: 1px solid #d5dfe8; border-radius: .65rem; padding: .8rem; min-width: 0; overflow-wrap: anywhere; }
+.nt-band, .nt-strength { border-radius: .4rem; padding: .5rem .65rem; margin: .2rem 0 .7rem; }
+.nt-band { color: white; }
+.nt-weak { background: #e2f2fa; color: #175470; }
+.nt-invite { background: #ffecd7; color: #803900; }
+.nt-game { background: #e0f2e7; color: #145333; }
+.nt-slam { background: #efe5fa; color: #563191; }
+.nt-warning { color: #9c2538; }
+.nt-pending { color: #624805; background: #fff1b7; padding: .15rem .4rem; border-radius: .25rem; }
+.nt-suits { font-size: clamp(1.05rem, 3vw, 1.45rem); overflow-wrap: anywhere; }
+.nt-auction { border-collapse: collapse; width: 100%; table-layout: fixed; margin-block: .6rem; }
+.nt-auction th, .nt-auction td { padding: .45rem; border-bottom: 1px solid #d5dfe8; text-align: left; vertical-align: top; }
+.nt-auction small { display: block; font-weight: normal; }
+.nt-auction .nt-bid { font-size: 1.12em; }

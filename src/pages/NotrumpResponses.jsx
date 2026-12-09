@@ -1,7 +1,24 @@
 import { useState } from "react";
-import { competition, fiveFive, responseAfterNotrump, teacherSections } from "../data/notrumpResponses";
+import { bidColors, bidPattern, competition, conventionCards, fiveFive, responseAfterNotrump, teacherSections } from "../data/notrumpResponses";
 import revised from "../assets/images/lessons/Notrump_Responses_Teacher_GR.pdf?url";
 import "./HighLevelBridge.css";
+import "./NotrumpResponses.css";
+
+function Bids({ text }) {
+  return text.split(bidPattern).map((part, index) => {
+    const color = bidColors[part.replace(/^[1-7]/, "")];
+    return color ? <strong key={index} className="nt-bid" style={{ color }}>{part}</strong> : part;
+  });
+}
+
+function Auction({ calls, level = 1 }) {
+  return <table className="nt-auction">
+    <thead><tr><th>Ανοίγων <small>{level === 1 ? "15–17" : "20–21"} HCP</small></th><th>Απαντών</th></tr></thead>
+    <tbody>{calls.filter((_, i) => i % 2 === 0).map((call, i) => <tr key={i}>
+      <td><Bids text={call} /></td><td><Bids text={calls[i * 2 + 1] || "—"} /></td>
+    </tr>)}</tbody>
+  </table>;
+}
 
 const shapes = ["4–4", "5–4", "4–5", "6–4", "4–6", "5–5", "6–5", "5–6"];
 const strengths = [
@@ -26,19 +43,19 @@ export default function NotrumpResponses() {
   const [shape, setShape] = useState("5–4");
   const [strength, setStrength] = useState("game");
   const [situation, setSituation] = useState("clean");
-  return <div className="high-level-lesson">
+  return <div className="high-level-lesson nt-lesson">
     <p className="rebid-subtitle">Stayman – Transfer – Smolen – Texas · Με και χωρίς αντίπαλη παρεμβολή</p>
     <p>Βάση μελέτης είναι το μάθημα του δασκάλου για 1ΧΑ χωρίς παρεμβολή. Οι επεκτάσεις στο 2ΧΑ, οι ειδικές συνέχειες και το ανταγωνιστικό πρωτόκολλο είναι προς επιβεβαίωση.</p>
     <section className="high-level-panel" id="five-five">
       <h2>5–5 ΣΤΑ ΜΑΖΕΡ</h2>
       <p>Μετά από 1ΧΑ, χωρίς αντίπαλη παρεμβολή.</p>
-      <div className="high-level-hand"><span aria-label="Πέντε πίκες">♠ ♠ ♠ ♠ ♠</span><span className="red-suit" aria-label="Πέντε κούπες">♥ ♥ ♥ ♥ ♥</span></div>
-      <div className="high-level-form">
-        {fiveFive.map(({ points, label, action, auctions, next }, i) => <article key={points} className="high-level-panel">
-          <h3 className={i === 0 ? "confidence-0" : i === 1 ? "confidence-1" : "confidence-2"}>{points} HCP · {label}</h3>
+      <p className="nt-suits"><Bids text="♠ ♠ ♠ ♠ ♠  ♥ ♥ ♥ ♥ ♥" /></p>
+      <div className="nt-grid">
+        {fiveFive.map(({ points, label, action, auctions, next }, i) => <article key={points} className="nt-card">
+          <h3 className={`nt-strength nt-${strengths[i][0]}`}>{points} HCP · {label}</h3>
           <p><strong>{action}</strong></p>
-          {auctions.map((auction) => <table className="second-bid-table" key={auction.join()}><thead><tr><th>Ανοίγων</th><th>Απαντών</th></tr></thead><tbody>{[0, 2].map(start => <tr key={start}><td data-label="Ανοίγων">{auction[start]}</td><td data-label="Απαντών">{start === 2 ? <strong>{auction[start + 1]}</strong> : auction[start + 1]}</td></tr>)}</tbody></table>)}
-          <p>{next}</p>
+          {auctions.map((auction) => <Auction key={auction.join()} calls={auction} />)}
+          <p><Bids text={next} /></p>
         </article>)}
       </div>
       <p className="high-level-flow"><strong>Μνημονικό τρικ</strong><br />Πρόσκληση: πρώτα κούπες.<br />Μανς: πρώτα πίκες.</p>
@@ -52,30 +69,38 @@ export default function NotrumpResponses() {
         <label>Παρέμβαση<select value={situation} onChange={(e) => setSituation(e.target.value)}>{Object.entries(situations).map(([key, title]) => <option key={key} value={key}>{title}</option>)}</select></label>
       </div>
       <div aria-live="polite">
-        {competition[situation] && <p className="high-level-risk">{competition[situation]}</p>}
-        {situation === "clean" && <p>{responseAfterNotrump(level, shape, strength)}</p>}
+        {competition[situation] && <p className="nt-warning"><Bids text={competition[situation]} /></p>}
+        {situation === "clean" && <p><Bids text={responseAfterNotrump(level, shape, strength)} /></p>}
       </div>
     </section>
     <section className="high-level-panel">
       <h2>Συγκριτικοί πίνακες 1ΧΑ / 2ΧΑ</h2>
       {shapes.map((item) => <details key={item}>
-        <summary>♠–♥ {item}</summary>
+        <summary className="nt-suits"><Bids text={item.split("–").map((n, i) => (i ? "♥ " : "♠ ").repeat(Number(n))).join(" · ")} /> <span>{item}</span></summary>
         {strengths.map(([key, title, low, high]) => <div key={key}>
-          <h3>{title}</h3>
-          <p><strong>1ΧΑ · {low}</strong> — {responseAfterNotrump(1, item, key)}</p>
-          <p><strong>2ΧΑ · {high}</strong> — {responseAfterNotrump(2, item, key)}</p>
+          <h3 className={`nt-strength nt-${key}`}>{title}</h3>
+          <div className="nt-grid">{[[1, low], [2, high]].map(([opening, points]) => <article key={opening} className="nt-card">
+            <strong><Bids text={`${opening}ΧΑ`} /> · {opening === 1 ? "15–17" : "20–21"} HCP</strong>
+            <p>Απαντών · {points}{key === "slam" ? "" : " HCP"}</p>
+            {opening === 2 && <small className="nt-pending">Προς επιβεβαίωση</small>}
+            <p><Bids text={responseAfterNotrump(opening, item, key)} /></p>
+          </article>)}</div>
         </div>)}
       </details>)}
     </section>
     <section className="high-level-panel">
       <h2>Κάρτα συμφωνιών</h2>
-      <details><summary>Stayman και Smolen</summary><p>Μετά από 1ΧΑ: 2♣. Άρνηση 2♦, θετική 2♥/2♠ με τετράφυλλο μαζέρ. Με 5–4 και αξίες μανς μετά την άρνηση, 3♥ δείχνει πέντε πίκες και 3♠ πέντε κούπες. Με τρία στο μακρύ μαζέρ ο ανοίγων επιλέγει 4Μ, με δίφυλλο 3ΧΑ.</p></details>
-      {teacherSections.map(([title, paragraphs]) => <details key={title}><summary>{title}</summary>{paragraphs.map(text => <p key={text}>{text}</p>)}</details>)}
+      <div className="nt-grid">{conventionCards.map(([title, color, calls, note]) => <article className="nt-card" key={title}>
+        <h3 className="nt-band" style={{ backgroundColor: color }}>{title}</h3>
+        {calls.length > 0 && <Auction calls={calls} />}
+        <p><Bids text={note} /></p>
+      </article>)}</div>
+      {teacherSections.map(([title, paragraphs]) => <details key={title}><summary>{title}</summary>{paragraphs.map(text => <p key={text}><Bids text={text} /></p>)}</details>)}
       <details><summary>Έρευνα σλεμ</summary><p>Συμφωνούμε ατού, ελέγχουμε άμεσες χανόμενες και πηγή λεβέ. Το κλασικό Blackwood, όταν έχει ξεκαθαριστεί το πλαίσιο, έχει απαντήσεις 5♣ 0/4, 5♦ 1, 5♥ 2, 5♠ 3. Χωρίς γνωστό φιτ, τα 4ΧΑ μπορούν να είναι ποσοτικά μόνο με συμφωνία.</p></details>
     </section>
     <section className="high-level-panel">
       <h2>Παρεμβολές και εξαιρέσεις · Προς έγκριση</h2>
-      {Object.entries(competition).map(([key, text]) => <details key={key}><summary className="high-level-risk">{situations[key]}</summary><p>{text}</p></details>)}
+      {Object.entries(competition).map(([key, text]) => <details key={key}><summary className="nt-warning">{situations[key]}</summary><p><Bids text={text} /></p></details>)}
       <p>Κοντρ μόνο στην τελευταία αντίπαλη αγορά που δεν έχει ήδη κοντραριστεί. Σιρκόντρ μόνο πάνω σε αντίπαλο κοντρ της δικής μας αγοράς, χωρίς νέα αγορά ενδιάμεσα.</p>
       <p>Φυσική ισχυρή παρέμβαση 1ΧΑ του συμπαίκτη: προτείνεται system-on μόνο με πάσο του επόμενου αντιπάλου. Προσαρμόζουμε τα όρια στο πραγματικό εύρος.</p>
       <p>Lebensohl για ενημέρωση: μετά από φυσική παρεμβολή στο 2 πάνω στο 1ΧΑ, το τεχνητό 2ΧΑ ζητά 3♣. Οι άμεσες και έμμεσες συνέχειες απαιτούν συμφωνία, ιδίως ως προς το κράτημα. Extended Smolen, Puppet και Lebensohl δεν υιοθετούνται αυτόματα.</p>
