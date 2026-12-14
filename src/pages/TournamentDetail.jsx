@@ -252,11 +252,12 @@ function SeriesProgressSection({ tournament }) {
                 <strong>{sessionNumber}η ημερίδα</strong>
                 {session ? (
                   <>
-                    <small>
+                    {!session.didNotPlay && <small>
                       {formatDate(session.date)} · {formatPlacement(session.position, session.isTied)}/{session.participants} · {session.score}
                       {session.scoreUnit ? ` ${session.scoreUnit}` : "%"}
                       {session.excludedFromAggregate ? " · Δεν προσμετρήθηκε στο συγκεντρωτικό" : ""}
-                    </small>
+                    </small>}
+                    {session.note && <small>{session.note}</small>}
                     {session.tournamentId ? (
                       <Link to={`/tournament/${session.tournamentId}`}>Προβολή αποτελέσματος</Link>
                     ) : (
