@@ -3,6 +3,7 @@ import { tournamentsData } from "../data/tournamentsData";
 import { galleryData } from "../data/galleryData";
 import { videosData } from "../data/videosData";
 import { formatPlacement } from "../utils/placements";
+import { winterGamesDay1, summarizeWinterBoards } from "../data/winterGamesDay1";
 import "./TournamentDetail.css";
 
 const missingValue = "—";
@@ -226,6 +227,33 @@ function TeamSummarySection({ tournament }) {
       </div>
     </section>
   );
+}
+
+function WinterGamesAnalysis({ tournament }) {
+  if (tournament.id !== "aot-winter-2026-12-18-20") return null;
+  const rows = winterGamesDay1;
+  const counts = [rows.filter(r => r[9] > 0).length, rows.filter(r => r[9] < 0).length, rows.filter(r => r[9] === 0).length];
+  return <section className="tournament-section">
+    <h2>Ανάλυση 1ης ημέρας</h2>
+    <p>20 διανομές · {counts[0]} θετικές · {counts[1]} αρνητικές · {counts[2]} ισόπαλες.</p>
+    <div style={{display:"flex", height:"24px", borderRadius:6, overflow:"hidden"}} aria-label="Κατανομή θετικών, αρνητικών και ισόπαλων διανομών">
+      {counts.map((n,i)=><div key={i} style={{width:`${n/rows.length*100}%`,background:["#287a50","#a94242","#828b94"][i]}} />)}
+    </div>
+    <h3>Πραγματοποίηση συμβολαίων ανά παίκτη</h3>
+    {summarizeWinterBoards(rows).map(({player, played, made}) => <div key={player} style={{margin:"12px 0"}}>
+      <strong>{player} · {made}/{played} · {(100*made/played).toFixed(2).replace(".",",")}%</strong>
+      <div style={{background:"#303b45",height:12,borderRadius:6}}><div style={{width:`${100*made/played}%`,height:"100%",background:player==="Βάννα"?"#d5a84c":"#63a8d1",borderRadius:6}} /></div>
+    </div>)}
+    <p>Η Βάννα πραγματοποίησε και τα τρία συμβόλαιά της (100%).</p>
+    <h3>Αποτελέσματα ανά διανομή</h3>
+    <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse"}}>
+      <thead><tr>{["Board","Β/Ν συμβόλαιο · εκτελεστής","Αντάμ","Σκορ Β/Ν","Α/Δ συμβόλαιο · εκτελεστής","Αντάμ","Σκορ Β/Ν","IMP ομάδας"].map(label=><th key={label} style={{padding:8,textAlign:"left"}}>{label}</th>)}</tr></thead>
+      <tbody>{rows.map(([board,c1,d1,l1,s1,c2,d2,l2,s2,imp])=><tr key={board} style={{borderTop:"1px solid #40505d"}}>
+        {[board,`${c1} · ${d1}`,l1,s1,`${c2} · ${d2}`,l2,s2,imp>0?`+${imp}`:imp].map((value,i)=><td key={i} style={{padding:8,color:i===7?(imp>0?"#9fe4b2":imp<0?"#ffa9aa":undefined):undefined}}>{value}</td>)}
+      </tr>)}</tbody>
+    </table></div>
+    <p>Σκορ από την πλευρά Β/Ν σε κάθε τραπέζι. <a href="https://hellasbridge.org/results/210511/card/5/round/1" target="_blank" rel="noreferrer">Γύρος 1 ΕΟΜ</a> · <a href="https://hellasbridge.org/results/210511/card/5/round/2" target="_blank" rel="noreferrer">Γύρος 2 ΕΟΜ</a></p>
+  </section>;
 }
 
 function SeriesProgressSection({ tournament }) {
@@ -508,6 +536,7 @@ function TournamentDetail() {
 
       <main className="tournament-sections">
         <TeamSummarySection tournament={tournament} />
+        <WinterGamesAnalysis tournament={tournament} />
         <SeriesProgressSection tournament={tournament} />
         <QualificationTrackerSection tournament={tournament} />
         <RelatedGallerySection tournament={tournament} />

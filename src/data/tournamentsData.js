@@ -88,6 +88,30 @@ function teamBoard(boardNumber, teamResult, opponentResult, teamImps = 0, oppone
 
 export const tournamentsData = [
   {
+    id: "aot-winter-2026-12-18-20", date: "2026-12-18",
+    startDate: "2026-12-18", endDate: "2026-12-20",
+    title: "Χειμερινοί Αγώνες Α.Ο.Τ. – Ομάδες 1–6",
+    organization: "ΑΟΤ", sourceResultIds: ["210511"],
+    officialUrls: ["https://hellasbridge.org/results/210511", "https://hellasbridge.org/results/210511/card/5"],
+    type: "Ομάδες | Περιορισμένος", eventFormat: "teams", scoreType: "teamVp", scoreUnit: "VP",
+    grade: "4ης βαθμίδας", partner: "Μιχαήλ Μαστέλλος",
+    teamName: "ΣΤΕΦΑΝΑΚΗΣ / FOUR TOGETHER", teamCategory: "1–6",
+    teamMembers: ["Νίκος Στεφανάκης", "Μιχαήλ Μαστέλλος", "Βάννα Τσίγκα", "Πέτρος Νασόπουλος"],
+    position: "5", participants: 13, score: "24,03", masterPoints: null,
+    includeInPersonalStats: false, completionStatus: "inProgress", currentDay: 1,
+    totalRounds: 2, wins: 1, losses: 1, impFor: 84, impAgainst: 33, impBalance: 51,
+    teamDays: [{
+      dayNumber: 1, date: "2026-12-18", eventId: "210511", position: "5", participants: 13,
+      cumulativeVps: "24,03", dailyVps: "24,03", dailyImpFor: 84, dailyImpAgainst: 33, dailyImpBalance: 51,
+      seating: "Βορράς Νίκος · Νότος Μιχάλης · Ανατολή Βάννα · Δύση Πέτρος",
+      rounds: [
+        { roundNumber: 1, deals: 10, opponent: "ΜΠΑΡΚΑ", teamImps: 12, opponentImps: 32, teamVps: "4,03", opponentVps: "15,97" },
+        { roundNumber: 2, deals: 10, opponent: "ΚΩΝΣΤΑΝΤΙΝΟΥ", teamImps: 72, opponentImps: 1, teamVps: "20,00" },
+      ],
+    }],
+    notes: "Προσωρινή κατάταξη μετά την πρώτη ημέρα. Ο τρίτος γύρος με ΛΑΜΠΙΡΗ δεν έχει οριστικό αποτέλεσμα. Δεν εμφανίζεται απονομή βαθμών στην ΕΟΜ.",
+  },
+  {
     id: "omaki-26645-2026-12-11-13", date: "2026-12-13",
     title: "46ο Πανελλήνιο Πρωτάθλημα Ζευγών Κατηγοριών – Τελικός 1–6",
     organization: "ΟΑΜΚΗ 26645", location: "ΟΑΜΚΗ, Μαρούσι",
